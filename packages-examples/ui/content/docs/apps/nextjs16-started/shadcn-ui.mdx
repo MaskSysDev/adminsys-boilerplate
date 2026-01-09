@@ -1,0 +1,593 @@
+---
+title: Shadcn/ui
+description: Shadcn/ui beautifully designed components that you can copy and paste into your apps. Accessible. Customizable. Open Source.
+---
+
+## Version Control
+
+<Steps>
+  <Step>
+    Create new Branch(version).
+
+    ```sh
+    git checkout -b 04-shadcn-ui
+    ```
+
+  </Step>
+</Steps>
+
+## Install
+
+<Steps>
+  <Step>
+    ### Dependencies
+
+    ```package-install
+    npx shadcn@latest init
+    ```
+  </Step>
+  <Step>
+    ### Initial Settings
+    
+    ```sh
+    √ Which color would you like to use as the base color? » Neutral
+    ```
+
+  </Step>
+</Steps>
+
+## Files
+
+<Steps>
+  <Step>
+    ### Styles
+
+    ```css title="src/styles/globals.css"
+    @import "tailwindcss";
+    @import "tw-animate-css";
+
+    @custom-variant dark (&:is(.dark *));
+
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0.145 0 0);
+      --card: oklch(1 0 0);
+      --card-foreground: oklch(0.145 0 0);
+      --popover: oklch(1 0 0);
+      --popover-foreground: oklch(0.145 0 0);
+      --primary: oklch(0.546 0.245 262.881);
+      --primary-foreground: oklch(0.985 0 0);
+      --secondary: oklch(0.97 0 0);
+      --secondary-foreground: oklch(0.205 0 0);
+      --muted: oklch(0.97 0 0);
+      --muted-foreground: oklch(0.556 0 0);
+      --accent: oklch(0.97 0 0);
+      --accent-foreground: oklch(0.205 0 0);
+      --destructive: oklch(0.577 0.245 27.325);
+      --destructive-foreground: oklch(1 0 0);
+      --border: oklch(0.922 0 0);
+      --input: oklch(0.922 0 0);
+      --ring: oklch(0.708 0 0);
+      --chart-1: oklch(0.546 0.245 262.881);
+      --chart-2: oklch(0.723 0.219 149.579);
+      --chart-3: oklch(0.795 0.184 86.047);
+      --chart-4: oklch(0.606 0.25 292.717);
+      --chart-5: oklch(0.637 0.237 25.331);
+      --sidebar: oklch(0.985 0 0);
+      --sidebar-foreground: oklch(0.145 0 0);
+      --sidebar-primary: oklch(0.546 0.245 262.881);
+      --sidebar-primary-foreground: oklch(0.985 0 0);
+      --sidebar-accent: oklch(0.97 0 0);
+      --sidebar-accent-foreground: oklch(0.205 0 0);
+      --sidebar-border: oklch(0.922 0 0);
+      --sidebar-ring: oklch(0.708 0 0);
+      --font-sans: Geist, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Roboto Serif, ui-serif, serif;
+      --font-mono: Geist Mono, ui-monospace, monospace;
+      --radius: 0.625rem;
+      --shadow-x: 0;
+      --shadow-y: 1px;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-opacity: 0.1;
+      --shadow-color: oklch(0 0 0);
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+      --shadow-md:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+      --shadow-lg:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+      --shadow-xl:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+      --tracking-normal: 0em;
+      --spacing: 0.25rem;
+    }
+
+    .dark {
+      --background: oklch(0.145 0 0);
+      --foreground: oklch(0.985 0 0);
+      --card: oklch(0.205 0 0);
+      --card-foreground: oklch(0.985 0 0);
+      --popover: oklch(0.205 0 0);
+      --popover-foreground: oklch(0.985 0 0);
+      --primary: oklch(0.546 0.245 262.881);
+      --primary-foreground: oklch(0.985 0 0);
+      --secondary: oklch(0.269 0 0);
+      --secondary-foreground: oklch(0.985 0 0);
+      --muted: oklch(0.269 0 0);
+      --muted-foreground: oklch(0.708 0 0);
+      --accent: oklch(0.269 0 0);
+      --accent-foreground: oklch(0.985 0 0);
+      --destructive: oklch(0.577 0.245 27.325);
+      --destructive-foreground: oklch(0.985 0 0);
+      --border: oklch(0.275 0 0);
+      --input: oklch(0.325 0 0);
+      --ring: oklch(0.556 0 0);
+      --chart-1: oklch(0.546 0.245 262.881);
+      --chart-2: oklch(0.723 0.219 149.579);
+      --chart-3: oklch(0.795 0.184 86.047);
+      --chart-4: oklch(0.606 0.25 292.717);
+      --chart-5: oklch(0.637 0.237 25.331);
+      --sidebar: oklch(0.205 0 0);
+      --sidebar-foreground: oklch(0.985 0 0);
+      --sidebar-primary: oklch(0.546 0.245 262.881);
+      --sidebar-primary-foreground: oklch(0.985 0 0);
+      --sidebar-accent: oklch(0.269 0 0);
+      --sidebar-accent-foreground: oklch(0.985 0 0);
+      --sidebar-border: oklch(0.275 0 0);
+      --sidebar-ring: oklch(0.556 0 0);
+      --font-sans: Geist, ui-sans-serif, sans-serif, system-ui;
+      --font-serif: Roboto Serif, ui-serif, serif;
+      --font-mono: Geist Mono, ui-monospace, monospace;
+      --radius: 0.625rem;
+      --shadow-x: 0;
+      --shadow-y: 1px;
+      --shadow-blur: 3px;
+      --shadow-spread: 0px;
+      --shadow-opacity: 0.1;
+      --shadow-color: oklch(0 0 0);
+      --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
+      --shadow-sm:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+      --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 1px 2px -1px hsl(0 0% 0% / 0.1);
+      --shadow-md:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 2px 4px -1px hsl(0 0% 0% / 0.1);
+      --shadow-lg:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 4px 6px -1px hsl(0 0% 0% / 0.1);
+      --shadow-xl:
+        0 1px 3px 0px hsl(0 0% 0% / 0.1), 0 8px 10px -1px hsl(0 0% 0% / 0.1);
+      --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+    }
+
+    @theme inline {
+      --color-background: var(--background);
+      --color-foreground: var(--foreground);
+      --color-card: var(--card);
+      --color-card-foreground: var(--card-foreground);
+      --color-popover: var(--popover);
+      --color-popover-foreground: var(--popover-foreground);
+      --color-primary: var(--primary);
+      --color-primary-foreground: var(--primary-foreground);
+      --color-secondary: var(--secondary);
+      --color-secondary-foreground: var(--secondary-foreground);
+      --color-muted: var(--muted);
+      --color-muted-foreground: var(--muted-foreground);
+      --color-accent: var(--accent);
+      --color-accent-foreground: var(--accent-foreground);
+      --color-destructive: var(--destructive);
+      --color-destructive-foreground: var(--destructive-foreground);
+      --color-border: var(--border);
+      --color-input: var(--input);
+      --color-ring: var(--ring);
+      --color-chart-1: var(--chart-1);
+      --color-chart-2: var(--chart-2);
+      --color-chart-3: var(--chart-3);
+      --color-chart-4: var(--chart-4);
+      --color-chart-5: var(--chart-5);
+      --color-sidebar: var(--sidebar);
+      --color-sidebar-foreground: var(--sidebar-foreground);
+      --color-sidebar-primary: var(--sidebar-primary);
+      --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+      --color-sidebar-accent: var(--sidebar-accent);
+      --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+      --color-sidebar-border: var(--sidebar-border);
+      --color-sidebar-ring: var(--sidebar-ring);
+      --font-sans: var(--font-sans);
+      --font-mono: var(--font-mono);
+      --font-serif: var(--font-serif);
+      --radius-sm: calc(var(--radius) - 4px);
+      --radius-md: calc(var(--radius) - 2px);
+      --radius-lg: var(--radius);
+      --radius-xl: calc(var(--radius) + 4px);
+      --shadow-2xs: var(--shadow-2xs);
+      --shadow-xs: var(--shadow-xs);
+      --shadow-sm: var(--shadow-sm);
+      --shadow: var(--shadow);
+      --shadow-md: var(--shadow-md);
+      --shadow-lg: var(--shadow-lg);
+      --shadow-xl: var(--shadow-xl);
+      --shadow-2xl: var(--shadow-2xl);
+    }
+
+    @utility no-scrollbar {
+      -ms-overflow-style: none; /* IE and Edge */
+      scrollbar-width: none; /* Firefox */
+      /* Hide scrollbar for Chrome, Safari and Opera */
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
+    @layer base {
+      * {
+        @apply border-border outline-ring/50;
+      }
+      html {
+        @apply motion-safe:scroll-smooth;
+      }
+      body {
+        @apply overscroll-y-none bg-background font-sans text-foreground antialiased;
+        font-synthesis-weight: none;
+        text-rendering: optimizeLegibility;
+      }
+      /* Custom scrollbar styling */
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border);
+        border-radius: 5px;
+      }
+      * {
+        scrollbar-width: thin;
+        scrollbar-color: var(--border) transparent;
+      }
+      [id] {
+        @apply scroll-mt-22;
+      }
+      a,
+      button {
+        @apply cursor-pointer;
+      }
+    }
+
+    ```
+
+  </Step>
+  <Step>
+    ### Components Schema
+
+    ```json title="components.json"
+    {
+      "$schema": "https://ui.shadcn.com/schema.json",
+      "style": "new-york",
+      "rsc": true,
+      "tsx": true,
+      "tailwind": {
+        "config": "",
+        "css": "src/styles/globals.css",
+        "baseColor": "neutral",
+        "cssVariables": true,
+        "prefix": ""
+      },
+      "iconLibrary": "lucide",
+      "aliases": {
+        "components": "@/components",
+        "utils": "@/lib/utils",
+        "ui": "@/components/ui",
+        "lib": "@/lib",
+        "hooks": "@/hooks"
+      },
+      "registries": {
+        "@adminsys-ui": "https://adminsys-ui.vercel.app/r/{name}.json"// [!code ++]
+      }
+    }
+
+    ```
+
+  </Step>
+  <Step>
+    ### Update package.json
+
+    ```json title="package.json"
+    {
+      "name": "nextjs16-started",
+      "version": "0.1.0",
+      "type": "module",
+      "private": true,
+      "scripts": {
+        "dev": "next dev",
+        "build": "next build",
+        "start": "next start",
+        "lint": "biome check",
+        "format": "biome format --write",
+        "check": "biome check --write",
+        "check-types": "tsc -b",
+        "ui:add": "pnpm dlx shadcn@latest add",// [!code ++]
+        "prepare": "husky"
+      },
+      "dependencies": {
+        "class-variance-authority": "0.7.1",
+        "clsx": "2.1.1",
+        "lucide-react": "0.553.0",
+        "next": "16.0.1",
+        "react": "19.2.0",
+        "react-dom": "19.2.0",
+        "tailwind-merge": "3.4.0"
+      },
+      "devDependencies": {
+        "@biomejs/biome": "2.3.4",
+        "@tailwindcss/postcss": "^4.1.17",
+        "@types/node": "^20.19.24",
+        "@types/react": "^19.2.2",
+        "@types/react-dom": "^19.2.2",
+        "babel-plugin-react-compiler": "1.0.0",
+        "husky": "9.1.7",
+        "lint-staged": "16.2.6",
+        "tailwindcss": "^4.1.17",
+        "tw-animate-css": "1.4.0",
+        "typescript": "^5.9.3",
+        "ultracite": "6.3.2"
+      },
+      "lint-staged": {
+        "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": [
+          "pnpm dlx ultracite fix"
+        ]
+      }
+    }
+
+    ```
+
+  </Step>
+  <Step>
+    ### Add Component
+
+    ```sh
+    pnpm ui:add button
+    ```
+
+    Command to migrate to the new radix-ui package. This command will replace all @radix-ui/react-* imports with radix-ui.
+
+    ```package-install
+    npx shadcn@latest migrate radix
+    ```
+
+  </Step>
+  <Step>
+    ### Update Page
+
+    ```tsx title="src/app/(home)/page.tsx"
+    import { Button } from "@/components/ui/button";// [!code ++]
+
+    export default function Home() {
+      return (
+        <main className="flex flex-col items-center gap-2 p-24">
+          <h1 className="font-bold text-3xl">NextJS 16 Started</h1>
+          // [!code ++]
+          <Button>Button</Button>
+        </main>
+      );
+    }
+
+    ```
+
+  </Step>
+</Steps>
+
+## Run
+
+<Steps>
+  <Step>
+    Run Format
+
+    ```sh
+    pnpm format
+    ```
+
+  </Step>
+  <Step>
+    Run Lint
+
+    ```sh
+    pnpm lint
+    ```
+
+  </Step>
+  <Step>
+    Run Check
+
+    ```sh
+    pnpm check
+    ```
+
+  </Step>
+  <Step>
+    Run Dev
+
+    ```sh
+    pnpm dev
+    ```
+
+  </Step>
+</Steps>
+
+## Next Themes (optional)
+
+An abstraction for themes in your React app.
+
+<Steps>
+  <Step>
+    ### Add Components
+
+    ```sh
+    pnpm ui:add @adminsys-ui/theme-provider @adminsys-ui/toggle-theme
+    ```
+
+    Command to migrate to the new radix-ui package. This command will replace all @radix-ui/react-* imports with radix-ui.
+
+    ```package-install
+    npx shadcn@latest migrate radix
+    ```
+
+  </Step>
+  <Step>
+    ### Update Layout
+
+    ```tsx title="src/app/layout.tsx"
+    import type { Metadata } from "next";
+
+    import { geistMono, geistSans } from "@/lib/fonts";
+
+    import "@/styles/globals.css";
+
+    import { ThemeProvider } from "@/components/shared/provider/theme-provider";// [!code ++]
+
+    export const metadata: Metadata = {
+      title: "Create Next App",
+      description: "Generated by create next app",
+    };
+
+    export default function RootLayout({
+      children,
+    }: Readonly<{
+      children: React.ReactNode;
+    }>) {
+      return (
+        <html
+          className="scroll-smooth"
+          data-scroll-behavior="smooth"
+          dir="ltr"
+          lang="en"
+          // [!code ++]
+          suppressHydrationWarning
+        >
+          <body
+            className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+          >
+            // [!code ++]
+            <ThemeProvider
+              // [!code ++]
+              attribute="class"
+              // [!code ++]
+              defaultTheme="system"
+              // [!code ++]
+              disableTransitionOnChange
+              // [!code ++]
+              enableSystem
+              // [!code ++]
+            >
+              {children}
+              // [!code ++]
+            </ThemeProvider>
+          </body>
+        </html>
+      );
+    }
+
+    ```
+
+  </Step>
+  <Step>
+    ### Update Page
+
+    ```tsx title="src/app/(home)/page.tsx"
+    // [!code ++]
+    import { ToggleTheme } from "@/components/shared/toggle/toggle-theme";
+    import { Button } from "@/components/ui/button";
+
+    export default function Home() {
+      return (
+        <main className="flex flex-col items-center gap-2 p-24">
+          <h1 className="font-bold text-3xl">NextJS 16 Started</h1>
+          <Button>Button</Button>
+          // [!code ++]
+          <ToggleTheme />
+        </main>
+      );
+    }
+
+    ```
+
+  </Step>
+</Steps>
+
+## Run
+
+<Steps>
+  <Step>
+    Run Format
+
+    ```sh
+    pnpm format
+    ```
+
+  </Step>
+  <Step>
+    Run Lint
+
+    ```sh
+    pnpm lint
+    ```
+
+  </Step>
+  <Step>
+    Run Check
+
+    ```sh
+    pnpm check
+    ```
+
+  </Step>
+  <Step>
+    Run Check Types
+
+    ```sh
+    pnpm check-types
+    ```
+  </Step>
+  <Step>
+    Run Dev
+
+    ```sh
+    pnpm dev
+    ```
+
+  </Step>
+</Steps>
+
+## Version Control
+
+<Steps>
+  <Step>
+    Send all data to stage.
+
+    ```sh
+    git add .
+    ```
+
+  </Step>
+  <Step>
+    Copy data with Commit.
+
+    ```sh
+    git commit -m "feat: 04-shadcn-ui"
+    ```
+
+  </Step>
+  <Step>
+    Send Branch.
+
+    ```sh
+    git push --set-upstream origin 04-shadcn-ui
+    ```
+
+  </Step>
+</Steps>

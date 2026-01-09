@@ -1,0 +1,62 @@
+---
+title: Tooltip
+description: A Tooltip component.
+---
+
+## Simple Tooltip
+
+<ComponentPreview
+  name="simple-tooltip-demo"
+  openInV0Url="https://adminsys-ds.vercel.app/r/simple-tooltip.json"
+  code={<ComponentSource name="simple-tooltip" />}
+/>
+
+### Installation
+
+<Tabs className="gap-0" defaultValue="cli">
+
+<TabsList>
+  <TabsTriggerShadcnCLI />
+  <TabsTrigger className="cursor-pointer" value="manual">Manual</TabsTrigger>
+</TabsList>
+
+<TabsContent value="cli" className="[&>figure]:mb-0">
+
+```package-install
+npx shadcn@latest add https://adminsys-ds.vercel.app/r/simple-tooltip.json
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps>
+
+<Step>Add Component</Step>
+
+```package-install
+npx shadcn@latest add tooltip
+```
+
+<Step>Copy and paste the following code into your project</Step>
+
+<ComponentSource
+  name="simple-tooltip"
+/>
+
+</Steps>
+
+</TabsContent>
+
+</Tabs>
+
+### Usage
+
+<ComponentSource
+  name="simple-tooltip-demo"
+  codeCollapsible
+/>
+
+### Props
+
+<AutoTypeTable path="./src/registry/components/shared/tooltip/simple-tooltip.tsx" name="SimpleTooltipProps" />

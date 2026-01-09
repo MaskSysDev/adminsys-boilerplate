@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "social-icon-link",
+  "title": "social-icon-link",
+  "author": "MaskSysDev <https://github.com/MaskSysDev>",
+  "description": "A social-icon-link component.",
+  "registryDependencies": ["http://localhost:3006/r/cn.json"],
+  "files": [
+    {
+      "path": "src/registry/components/shared/social/social-icon-link.tsx",
+      "content": "import { cn } from \"@adminsys/ui/lib/cn\";\nimport type { JSX, SVGProps } from \"react\";\n\nexport interface SocialIconLinkProps {\n  label?: string;\n  href?: string;\n  icon?: (props: SVGProps<SVGSVGElement>) => JSX.Element;\n}\n\nexport function SocialIconLink({\n  href,\n  icon: Icon,\n  label,\n  ...props\n}: SocialIconLinkProps & React.ComponentProps<\"a\">) {\n  return (\n    <a\n      {...props}\n      aria-label={label}\n      className={cn(\n        \"group h-10 w-max items-center justify-center rounded-md py-2\",\n        \"font-semibold text-sm transition ease-in-out\",\n        \"focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0\",\n        \"disabled:pointer-events-none disabled:opacity-50\",\n        \"data-[state=open]:bg-accent/50 data-active:bg-accent/50\",\n        \"text-muted-foreground hover:text-accent-foreground focus-visible:text-accent-foreground\",\n        \"hover:bg-transparent\"\n      )}\n      href={href}\n      rel=\"noopener noreferrer\"\n      target=\"_blank\"\n    >\n      {Icon && <Icon />}\n    </a>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/components/shared/social/social-icon-link.tsx"
+    }
+  ],
+  "docs": "http://localhost:3006/docs/components/shared/social#social-icon-link",
+  "type": "registry:component"
+}

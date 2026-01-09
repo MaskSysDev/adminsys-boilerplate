@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/tsconfig",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2017",
+    "module": "ESNext",
+    "moduleResolution": "node",
+    "esModuleInterop": true,
+    "isolatedModules": false,
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    "./src/scripts/**/*.{ts,mts}",
+    "./src/config/**/*.{ts,tsx}",
+    "./src/registry/**/*.{ts,tsx}"
+  ],
+  "exclude": ["node_modules"]
+}

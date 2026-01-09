@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "loading-spinner",
+  "title": "loading-spinner",
+  "author": "MaskSysDev <https://github.com/MaskSysDev>",
+  "description": "A loading-spinner component.",
+  "files": [
+    {
+      "path": "src/registry/components/shared/loading/loading-spinner.tsx",
+      "content": "import { Spinner } from \"@adminsys/ui/components/ui/spinner\";\nimport { cn } from \"@adminsys/ui/lib/cn\";\n\nexport interface LoadingSpinnerProps {\n  className?: string;\n}\n\nexport function LoadingSpinner({ className }: LoadingSpinnerProps) {\n  return (\n    <span\n      className={cn(\n        \"absolute inline-block min-w-max text-muted-foreground\",\n        className\n      )}\n    >\n      <Spinner className=\"size-6\" />\n      <span className=\"sr-only\">Loading...</span>\n    </span>\n  );\n}\n",
+      "type": "registry:component",
+      "target": "src/components/shared/loading/loading-spinner.tsx"
+    }
+  ],
+  "docs": "http://localhost:3006/docs/components/shared/loading#loading-spinner",
+  "type": "registry:component"
+}

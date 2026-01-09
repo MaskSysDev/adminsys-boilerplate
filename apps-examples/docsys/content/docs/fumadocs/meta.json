@@ -1,0 +1,16 @@
+{
+  "title": "Fumadocs",
+  "description": "The docs framework",
+  "icon": "Building",
+  "root": true,
+  "pages": [
+    "---Introduction---",
+    "index",
+    "---Writing---",
+    "page-conventions",
+    "markdown",
+    "---UI---",
+    "...(ui)",
+    "..."
+  ]
+}
